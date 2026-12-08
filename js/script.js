@@ -3,8 +3,6 @@
  * Nav, scroll progress, filtres, load more, a11y
  */
 document.addEventListener('DOMContentLoaded', () => {
-    const NAV_OFFSET = 100;
-    const BACK_TOP_THRESHOLD = 420;
     const PROJECTS_PAGE_SIZE = 6;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -12,7 +10,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const navLinks = document.querySelectorAll('.navbar-nav .nav-link, .nav-cta');
     const sections = document.querySelectorAll('section[id], header[id]');
     const navbarCollapse = document.querySelector('#navbarNav');
-    const backToTop = document.getElementById('backToTop');
     const filterButtons = document.querySelectorAll('.project-filters .filter-btn');
     const projectCards = Array.from(document.querySelectorAll('.project-card'));
     const loadMoreBtn = document.getElementById('loadMoreProjects');
@@ -66,12 +63,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (navbar) {
             navbar.classList.toggle('scrolled', y > 40);
-        }
-
-        if (backToTop) {
-            const show = y > BACK_TOP_THRESHOLD;
-            backToTop.hidden = !show;
-            backToTop.classList.toggle('is-visible', show);
         }
 
         let currentId = null;
@@ -137,12 +128,6 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape') closeMobileNav();
     });
-
-    if (backToTop) {
-        backToTop.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
-        });
-    }
 
     function matchesFilter(card) {
         if (currentFilter === 'all') return true;
